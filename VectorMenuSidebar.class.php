@@ -2,9 +2,9 @@
 class VectorMenuSidebar {
     
     public static function BeforePageDisplay( $out, $skin ) {
-        global $wgEnableVMSCustomStyle, $wgOut, $wgVectorMenuSidebar, $wgShowAfterMenuSidebar;//defined in LocalSettings.php
+        global $wgEnableVMSCustomStyle, $wgVectorMenuSidebar, $wgShowAfterMenuSidebar;//defined in LocalSettings.php
         
-        if ( $wgOut->getSkin()->getSkinName() === "vector" ) {
+        if ( $out->getSkin()->getSkinName() === "vector" ) {
             if ( $wgEnableVMSCustomStyle === true ){
                 $style = wfMessage( 'MenuSidebar.css' )->plain();
                 $out->addHeadItems( '<style type="text/css">'.$style.'</style>' );
